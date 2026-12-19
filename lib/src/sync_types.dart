@@ -214,7 +214,8 @@ class RetryConfig extends Equatable {
   }
 
   @override
-  List<Object?> get props => [random, maxTryCount, baseDelayMs, multiplier, timeout, maxJitterMs];
+  List<Object?> get props =>
+      [random, maxTryCount, baseDelayMs, multiplier, timeout, maxJitterMs];
 }
 
 /// Configuration to throttle progress updates, optimizing UI rendering performance.
@@ -327,7 +328,8 @@ class SyncLog {
   }
 
   /// Logs a message from a [SyncComposite] node.
-  static void fromComposite(int depth, String key, String message, {double? progress}) {
+  static void fromComposite(int depth, String key, String message,
+      {double? progress}) {
     if (!enableComposite) return;
 
     final String bar = progress != null ? ' ${_drawProgressBar(progress)}' : '';
@@ -335,7 +337,8 @@ class SyncLog {
   }
 
   /// Logs a message from a [SyncLeaf] node.
-  static void fromLeaf(int depth, String key, String message, {double? progress}) {
+  static void fromLeaf(int depth, String key, String message,
+      {double? progress}) {
     if (!enableLeaf) return;
 
     final String bar = progress != null ? ' ${_drawProgressBar(progress)}' : '';

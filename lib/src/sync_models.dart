@@ -209,8 +209,10 @@ class SyncSummary extends Equatable with SummaryGetter {
         return a.compareTo(b);
       });
 
-    final buffer =
-        sortedKeys.where((key) => (_map[key] ?? 0) > 0).map((key) => '$key: ${_map[key]}').join(', ');
+    final buffer = sortedKeys
+        .where((key) => (_map[key] ?? 0) > 0)
+        .map((key) => '$key: ${_map[key]}')
+        .join(', ');
 
     return 'SyncSummary($buffer)';
   }

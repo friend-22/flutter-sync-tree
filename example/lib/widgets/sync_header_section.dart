@@ -56,7 +56,8 @@ class _SyncHeaderSectionState extends State<SyncHeaderSection> {
           }
         }
 
-        if (status == SyncStatus.stop || (status == SyncStatus.complete && origin == widget.node)) {
+        if (status == SyncStatus.stop ||
+            (status == SyncStatus.complete && origin == widget.node)) {
           _activeLeafs.clear();
           _errorLeafs.clear();
         }
@@ -78,7 +79,12 @@ class _SyncHeaderSectionState extends State<SyncHeaderSection> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: statusColor.withValues(alpha: 0.04),
-        border: Border(bottom: BorderSide(color: statusColor.withValues(alpha: 0.1), width: 1.5)),
+        border: Border(
+          bottom: BorderSide(
+            color: statusColor.withValues(alpha: 0.1),
+            width: 1.5,
+          ),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,14 +134,24 @@ class _SyncHeaderSectionState extends State<SyncHeaderSection> {
   Widget _buildFolderIcon(Color color) {
     return Container(
       padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(color: color.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(10)),
-      child: Icon(widget.icon ?? Icons.account_tree_rounded, color: color, size: 20),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Icon(
+        widget.icon ?? Icons.account_tree_rounded,
+        color: color,
+        size: 20,
+      ),
     );
   }
 
   Widget _buildCompositionRow() {
     if (widget.node is! SyncComposite) {
-      return const Text('LEAF NODE', style: TextStyle(fontSize: 9, color: Colors.grey));
+      return const Text(
+        'LEAF NODE',
+        style: TextStyle(fontSize: 9, color: Colors.grey),
+      );
     }
 
     final children = (widget.node as SyncComposite).allChildren;
@@ -149,15 +165,27 @@ class _SyncHeaderSectionState extends State<SyncHeaderSection> {
           const SizedBox(width: 2),
           Text(
             '$compositeCount GROUPS',
-            style: const TextStyle(fontSize: 9, color: Colors.grey, fontWeight: FontWeight.bold),
+            style: const TextStyle(
+              fontSize: 9,
+              color: Colors.grey,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(width: 6),
         ],
-        const Icon(Icons.insert_drive_file_outlined, size: 10, color: Colors.grey),
+        const Icon(
+          Icons.insert_drive_file_outlined,
+          size: 10,
+          color: Colors.grey,
+        ),
         const SizedBox(width: 2),
         Text(
           '$leafCount LEAVES',
-          style: const TextStyle(fontSize: 9, color: Colors.grey, fontWeight: FontWeight.bold),
+          style: const TextStyle(
+            fontSize: 9,
+            color: Colors.grey,
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ],
     );
@@ -169,12 +197,19 @@ class _SyncHeaderSectionState extends State<SyncHeaderSection> {
       children: [
         Row(
           children: [
-            SyncStatusTag(label: widget.node.status.name.toUpperCase(), color: color),
+            SyncStatusTag(
+              label: widget.node.status.name.toUpperCase(),
+              color: color,
+            ),
             if (_activeLeafs.isNotEmpty || _errorLeafs.isNotEmpty) ...[
               const SizedBox(width: 8),
               Text(
                 '• ${_activeLeafs.length} ACTIVE / ${_errorLeafs.length} ERR',
-                style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: Colors.blueGrey.shade400),
+                style: TextStyle(
+                  fontSize: 9,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.blueGrey.shade400,
+                ),
               ),
             ],
           ],
@@ -194,7 +229,11 @@ class _SyncHeaderSectionState extends State<SyncHeaderSection> {
                 ..._errorLeafs.map(
                   (n) => Padding(
                     padding: const EdgeInsets.only(right: 4),
-                    child: MiniTag(label: n.key ?? '', color: Colors.red, isError: true),
+                    child: MiniTag(
+                      label: n.key ?? '',
+                      color: Colors.red,
+                      isError: true,
+                    ),
                   ),
                 ),
               ],
@@ -221,7 +260,11 @@ class _SyncHeaderSectionState extends State<SyncHeaderSection> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(isError ? Icons.warning_amber_rounded : Icons.info_outline_rounded, size: 14, color: color),
+          Icon(
+            isError ? Icons.warning_amber_rounded : Icons.info_outline_rounded,
+            size: 14,
+            color: color,
+          ),
           const SizedBox(width: 8),
           Expanded(
             child: Text(

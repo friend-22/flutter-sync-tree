@@ -167,7 +167,8 @@ class SyncFailure extends SyncState {
   ///
   /// The message is sourced from [SyncNode.message], which is populated
   /// by [SyncLeaf] when an exception is caught during [performSync].
-  String get message => origin.message ?? 'An unexpected error occurred during synchronization.';
+  String get message =>
+      origin.message ?? 'An unexpected error occurred during synchronization.';
 
   @override
   List<Object?> get props => [

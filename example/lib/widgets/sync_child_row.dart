@@ -13,7 +13,11 @@ class SyncChildRow extends StatelessWidget {
       stream: node.events,
       builder: (context, _) {
         final (isWaiting, retryCount, primaryKey) = switch (node) {
-          LateFakeFirebaseLeaf n when n.isSyncing => (n.isWaiting, n.retryCount, n.primary.key),
+          LateFakeFirebaseLeaf n when n.isSyncing => (
+            n.isWaiting,
+            n.retryCount,
+            n.primary.key,
+          ),
           _ => (false, 0, null),
         };
 
@@ -36,14 +40,24 @@ class SyncChildRow extends StatelessWidget {
           duration: const Duration(milliseconds: 300),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(
-            color: isError ? Colors.red.withValues(alpha: 0.05) : Colors.transparent,
+            color: isError
+                ? Colors.red.withValues(alpha: 0.05)
+                : Colors.transparent,
             border: Border(
-              left: (isError || isWaiting) ? BorderSide(color: statusColor, width: 4) : BorderSide.none,
+              left: (isError || isWaiting)
+                  ? BorderSide(color: statusColor, width: 4)
+                  : BorderSide.none,
             ),
           ),
           child: Row(
             children: [
-              _buildLeading(isError, isWaiting, retryCount > 0, node.progress, statusColor),
+              _buildLeading(
+                isError,
+                isWaiting,
+                retryCount > 0,
+                node.progress,
+                statusColor,
+              ),
               const SizedBox(width: 10),
 
               Expanded(
@@ -120,7 +134,12 @@ class SyncChildRow extends StatelessWidget {
           Text(
             label,
             textAlign: TextAlign.right,
-            style: TextStyle(fontSize: 9, fontWeight: FontWeight.w900, color: color, letterSpacing: -0.3),
+            style: TextStyle(
+              fontSize: 9,
+              fontWeight: FontWeight.w900,
+              color: color,
+              letterSpacing: -0.3,
+            ),
           ),
           const SizedBox(height: 2),
           StatusIcon(node: node, size: 13, isRetrying: isRetrying),
@@ -129,9 +148,20 @@ class SyncChildRow extends StatelessWidget {
     );
   }
 
-  Widget _buildLeading(bool isError, bool isWaiting, bool isRetrying, double progress, Color color) {
+  Widget _buildLeading(
+    bool isError,
+    bool isWaiting,
+    bool isRetrying,
+    double progress,
+    Color color,
+  ) {
     if (isError) {
-      return Icon(Icons.error_outline_rounded, color: color, size: 20, key: const ValueKey('error'));
+      return Icon(
+        Icons.error_outline_rounded,
+        color: color,
+        size: 20,
+        key: const ValueKey('error'),
+      );
     }
     if (isWaiting) {
       return Center(

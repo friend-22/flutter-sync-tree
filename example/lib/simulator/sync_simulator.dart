@@ -65,14 +65,18 @@ abstract class SyncSimulator<T> {
     try {
       while (_isWorking) {
         int currentInterval = _emittedError ? intervalMs * 2 : intervalMs;
-        _nextEmitTime = DateTime.now().add(Duration(milliseconds: currentInterval));
+        _nextEmitTime = DateTime.now().add(
+          Duration(milliseconds: currentInterval),
+        );
 
         // Responsive wait loop
         while (_isWorking) {
           final now = DateTime.now();
 
           if (!canNodeProceed) {
-            _nextEmitTime = _nextEmitTime!.add(const Duration(milliseconds: 100));
+            _nextEmitTime = _nextEmitTime!.add(
+              const Duration(milliseconds: 100),
+            );
             await Future.delayed(const Duration(milliseconds: 100));
             continue;
           } else if (now.isAfter(_nextEmitTime!)) {

@@ -1,3 +1,8 @@
+## 1.0.10
+* Upgraded `equatable` dependency constraint to `^3.0.0` to support the latest stable version.
+* Formatted codebase using `dart format` to resolve pub.dev static analysis issues.
+* Updated analysis options and example app formatting.
+
 ## 1.0.9
 ### Fixed
 - Fixed potential state corruption in `_notifyComplete()` where `_needsInitialization` and `_throttler` were not properly reset when sync completed while a stop was in progress

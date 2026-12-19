@@ -12,7 +12,12 @@ class SyncNodeTile extends StatelessWidget {
   final List<SyncNode> children;
   final IconData? icon;
 
-  const SyncNodeTile({super.key, required this.parent, this.children = const [], this.icon});
+  const SyncNodeTile({
+    super.key,
+    required this.parent,
+    this.children = const [],
+    this.icon,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -45,11 +50,17 @@ class SyncNodeTile extends StatelessWidget {
 
                     return Column(
                       children: [
-                        InkWell(onTap: () => SyncLogSheet.show(context, child), child: _buildChildRow(child)),
+                        InkWell(
+                          onTap: () => SyncLogSheet.show(context, child),
+                          child: _buildChildRow(child),
+                        ),
                         if (!isLast)
                           Padding(
                             padding: const EdgeInsets.only(left: 42),
-                            child: Divider(height: 1, color: Colors.blueGrey.withAlpha(15)),
+                            child: Divider(
+                              height: 1,
+                              color: Colors.blueGrey.withAlpha(15),
+                            ),
                           ),
                       ],
                     );

@@ -152,9 +152,11 @@ abstract class SyncNode with SyncGetter, ChangeNotifier {
   ///
   /// [onNotify] is an optional side-effect callback (e.g., logging) invoked
   /// after the stream event is emitted but before [notifyListeners].
-  void notify(SyncStatus status, {SyncNode? origin, void Function()? onNotify}) {
+  void notify(SyncStatus status,
+      {SyncNode? origin, void Function()? onNotify}) {
     final bool isStatusChanged = _status != status;
-    final bool isSyncing = status == SyncStatus.start || status == SyncStatus.progress;
+    final bool isSyncing =
+        status == SyncStatus.start || status == SyncStatus.progress;
 
     // Suppress no-op updates to avoid unnecessary widget rebuilds.
     // Progress updates (isSyncing) always pass through to keep the UI in sync.
@@ -235,7 +237,8 @@ mixin SyncGetter {
   ///
   /// Covers both [SyncStatus.start] (first item) and [SyncStatus.progress]
   /// (subsequent items) to represent the full active processing window.
-  bool get isSyncing => status == SyncStatus.start || status == SyncStatus.progress;
+  bool get isSyncing =>
+      status == SyncStatus.start || status == SyncStatus.progress;
 
   /// Returns `true` if the node has successfully finished all work.
   bool get isCompleted => status == SyncStatus.complete;
@@ -288,7 +291,8 @@ class SyncTaskState {
   /// Must be called once before any other methods. [onUpdate] is invoked
   /// whenever the throttler determines a progress notification should be dispatched,
   /// allowing the parent [SyncLeaf] to call [SyncNode.notify].
-  SyncTaskState(ThrottlerConfig config, void Function(SyncNode? node) onUpdate) {
+  SyncTaskState(
+      ThrottlerConfig config, void Function(SyncNode? node) onUpdate) {
     throttler = Throttler(
       threshold: config.threshold,
       precision: config.precision,
@@ -296,7 +300,8 @@ class SyncTaskState {
       onUpdate: (p, node) {
         progress = p;
         onUpdate(node);
-        SyncLog.fromLeaf(node?.depth ?? 0, '${node?.key}', '🔄 Progress:', progress: p);
+        SyncLog.fromLeaf(node?.depth ?? 0, '${node?.key}', '🔄 Progress:',
+            progress: p);
       },
     );
   }

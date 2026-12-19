@@ -376,7 +376,8 @@ abstract class SyncLeaf<T> extends SyncNode {
   /// to prepare non-syncing leaf nodes for re-use.
   void reset() {
     _state.reset();
-    notify(SyncStatus.idle, onNotify: () => _log('⚙️ Reset: Ready for next sync'));
+    notify(SyncStatus.idle,
+        onNotify: () => _log('⚙️ Reset: Ready for next sync'));
   }
 
   /// Delegates log output to [SyncLog.fromLeaf] with this node's depth and key.

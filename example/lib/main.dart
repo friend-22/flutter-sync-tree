@@ -62,12 +62,22 @@ class _SyncTreeDashboardState extends State<SyncTreeDashboard> {
     SyncLog.enableLeaf = true;
 
     // Reset primary status on every new data emission to simulate fresh sync cycles
-    _subPrimary = _primaryCtrl.stream.listen((_) => _primaryLeaf.resetDataStatus());
+    _subPrimary = _primaryCtrl.stream.listen(
+      (_) => _primaryLeaf.resetDataStatus(),
+    );
   }
 
   void _initSimulators() {
-    _userSim = FakeQuerySnapshotSimulator(controller: _usersCtrl, maxCount: 40, minCount: 20);
-    _photoSim = FakeQuerySnapshotSimulator(controller: _photosCtrl, maxCount: 50, minCount: 30);
+    _userSim = FakeQuerySnapshotSimulator(
+      controller: _usersCtrl,
+      maxCount: 40,
+      minCount: 20,
+    );
+    _photoSim = FakeQuerySnapshotSimulator(
+      controller: _photosCtrl,
+      maxCount: 50,
+      minCount: 30,
+    );
     _httpSim = FakeHttpSimulator(controller: _httpsCtrl);
     _twoWaySim = TwoWaySyncSimulator(
       controller: _primaryCtrl,
@@ -80,25 +90,50 @@ class _SyncTreeDashboardState extends State<SyncTreeDashboard> {
 
   void _setupSyncTree() {
     // 1. Firebase Group: Simultaneous sync of users and photos
-    _userLeaf = FakeFirebaseLeaf(key: 'User Profile', stream: _usersCtrl.stream);
-    _photoLeaf = FakeFirebaseLeaf(key: 'Gallery Photos', stream: _photosCtrl.stream);
-    _firebaseGroup = SyncComposite(key: 'Firebase Data', primarySyncs: [_userLeaf, _photoLeaf]);
+    _userLeaf = FakeFirebaseLeaf(
+      key: 'User Profile',
+      stream: _usersCtrl.stream,
+    );
+    _photoLeaf = FakeFirebaseLeaf(
+      key: 'Gallery Photos',
+      stream: _photosCtrl.stream,
+    );
+    _firebaseGroup = SyncComposite(
+      key: 'Firebase Data',
+      primarySyncs: [_userLeaf, _photoLeaf],
+    );
 
     // 2. Dependency Group: 'Late Sync' waits for 'Primary Sync'
-    _primaryLeaf = FakeFirebaseLeaf(key: 'Primary Sync', stream: _primaryCtrl.stream);
+    _primaryLeaf = FakeFirebaseLeaf(
+      key: 'Primary Sync',
+      stream: _primaryCtrl.stream,
+    );
     _lateLeaf = LateFakeFirebaseLeaf(
       key: 'Late Sync',
       stream: _lateCtrl.stream,
       primary: _primaryLeaf,
-      retryConfig: RetryConfig(maxTryCount: 5, onRetry: (tries) => _lateLeaf.onRetry(tries)),
+      retryConfig: RetryConfig(
+        maxTryCount: 5,
+        onRetry: (tries) => _lateLeaf.onRetry(tries),
+      ),
     );
-    _syncGroup = SyncComposite(key: 'Sequential Sync', primarySyncs: [_primaryLeaf], lateSyncs: [_lateLeaf]);
+    _syncGroup = SyncComposite(
+      key: 'Sequential Sync',
+      primarySyncs: [_primaryLeaf],
+      lateSyncs: [_lateLeaf],
+    );
 
     // 3. HTTP Leaf: Continuous progress tracking
-    _mediaLeaf = FakeHttpDownloadLeaf(key: 'Resource Pack', stream: _httpsCtrl.stream);
+    _mediaLeaf = FakeHttpDownloadLeaf(
+      key: 'Resource Pack',
+      stream: _httpsCtrl.stream,
+    );
 
     // 4. Root Orchestrator
-    _rootSync = SyncComposite(key: 'App Root Sync', primarySyncs: [_firebaseGroup, _syncGroup, _mediaLeaf]);
+    _rootSync = SyncComposite(
+      key: 'App Root Sync',
+      primarySyncs: [_firebaseGroup, _syncGroup, _mediaLeaf],
+    );
   }
 
   @override
@@ -106,7 +141,13 @@ class _SyncTreeDashboardState extends State<SyncTreeDashboard> {
     for (var sim in [_userSim, _photoSim, _httpSim, _twoWaySim]) {
       sim.stop();
     }
-    for (var ctrl in [_usersCtrl, _photosCtrl, _httpsCtrl, _primaryCtrl, _lateCtrl]) {
+    for (var ctrl in [
+      _usersCtrl,
+      _photosCtrl,
+      _httpsCtrl,
+      _primaryCtrl,
+      _lateCtrl,
+    ]) {
       ctrl.close();
     }
 
@@ -133,7 +174,10 @@ class _SyncTreeDashboardState extends State<SyncTreeDashboard> {
 
               Expanded(
                 child: ListView(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 20,
+                  ),
                   children: [_buildNodeList()],
                 ),
               ),
@@ -159,11 +203,19 @@ class _SyncTreeDashboardState extends State<SyncTreeDashboard> {
         children: [
           const Text(
             'SYNC ENGINE',
-            style: TextStyle(fontWeight: FontWeight.w900, fontSize: 14, letterSpacing: 1.5),
+            style: TextStyle(
+              fontWeight: FontWeight.w900,
+              fontSize: 14,
+              letterSpacing: 1.5,
+            ),
           ),
           Text(
             'REAL-TIME ORCHESTRATION',
-            style: TextStyle(fontSize: 8, fontWeight: FontWeight.bold, color: Colors.blueGrey.shade400),
+            style: TextStyle(
+              fontSize: 8,
+              fontWeight: FontWeight.bold,
+              color: Colors.blueGrey.shade400,
+            ),
           ),
         ],
       ),
@@ -177,9 +229,17 @@ class _SyncTreeDashboardState extends State<SyncTreeDashboard> {
   Widget _buildNodeList() {
     return Column(
       children: [
-        SyncNodeTile(parent: _rootSync, children: [_mediaLeaf], icon: Icons.hub_rounded),
+        SyncNodeTile(
+          parent: _rootSync,
+          children: [_mediaLeaf],
+          icon: Icons.hub_rounded,
+        ),
         const SizedBox(height: 12),
-        SyncNodeTile(parent: _firebaseGroup, children: [_userLeaf, _photoLeaf], icon: Icons.storage_rounded),
+        SyncNodeTile(
+          parent: _firebaseGroup,
+          children: [_userLeaf, _photoLeaf],
+          icon: Icons.storage_rounded,
+        ),
         const SizedBox(height: 12),
         SyncNodeTile(
           parent: _syncGroup,

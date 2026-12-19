@@ -24,7 +24,12 @@ class DownloadNodeRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(
             color: isError ? Colors.red.withAlpha(10) : Colors.transparent,
-            border: Border(bottom: BorderSide(color: Colors.blueGrey.withAlpha(15), width: 0.5)),
+            border: Border(
+              bottom: BorderSide(
+                color: Colors.blueGrey.withAlpha(15),
+                width: 0.5,
+              ),
+            ),
           ),
           child: Column(
             children: [
@@ -33,7 +38,9 @@ class DownloadNodeRow extends StatelessWidget {
                   SizedBox(
                     width: 24,
                     child: Icon(
-                      isError ? Icons.report_problem_rounded : Icons.cloud_download_rounded,
+                      isError
+                          ? Icons.report_problem_rounded
+                          : Icons.cloud_download_rounded,
                       size: 18,
                       color: color.withAlpha(200),
                     ),
@@ -49,17 +56,25 @@ class DownloadNodeRow extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w800,
-                            color: isError ? Colors.red.shade900 : Colors.blueGrey.shade800,
+                            color: isError
+                                ? Colors.red.shade900
+                                : Colors.blueGrey.shade800,
                             letterSpacing: -0.2,
                           ),
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          isError ? (node.message ?? 'Connection failed') : '$currentSize / $totalSize',
+                          isError
+                              ? (node.message ?? 'Connection failed')
+                              : '$currentSize / $totalSize',
                           style: TextStyle(
                             fontSize: 9,
-                            color: isError ? Colors.red.shade400 : Colors.grey.shade500,
-                            fontWeight: isError ? FontWeight.w600 : FontWeight.normal,
+                            color: isError
+                                ? Colors.red.shade400
+                                : Colors.grey.shade500,
+                            fontWeight: isError
+                                ? FontWeight.w600
+                                : FontWeight.normal,
                           ),
                         ),
                       ],
@@ -92,7 +107,12 @@ class DownloadNodeRow extends StatelessWidget {
     );
   }
 
-  Widget _buildProgressBar(bool isSyncing, bool isError, double progress, Color color) {
+  Widget _buildProgressBar(
+    bool isSyncing,
+    bool isError,
+    double progress,
+    Color color,
+  ) {
     return Stack(
       children: [
         ClipRRect(

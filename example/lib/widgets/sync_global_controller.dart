@@ -73,14 +73,24 @@ class SyncGlobalController extends StatelessWidget {
                       rootNode.start,
                       rootNode.isStopped || status == SyncStatus.none,
                     ),
-                    _actionBtn(Icons.pause, Colors.orange, rootNode.pause, rootNode.isSyncing),
+                    _actionBtn(
+                      Icons.pause,
+                      Colors.orange,
+                      rootNode.pause,
+                      rootNode.isSyncing,
+                    ),
                     _actionBtn(
                       Icons.play_circle_outline_rounded,
                       Colors.blue,
                       rootNode.resume,
                       rootNode.isPaused,
                     ),
-                    _actionBtn(Icons.stop, Colors.red, rootNode.stop, !rootNode.isStopped),
+                    _actionBtn(
+                      Icons.stop,
+                      Colors.red,
+                      rootNode.stop,
+                      !rootNode.isStopped,
+                    ),
                   ],
                 ),
               ],
@@ -103,14 +113,25 @@ class SyncGlobalController extends StatelessWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: color,
-            boxShadow: [BoxShadow(color: color.withValues(alpha: 0.4), blurRadius: 4, spreadRadius: 1)],
+            boxShadow: [
+              BoxShadow(
+                color: color.withValues(alpha: 0.4),
+                blurRadius: 4,
+                spreadRadius: 1,
+              ),
+            ],
           ),
         ),
       ],
     );
   }
 
-  Widget _actionBtn(IconData icon, Color color, VoidCallback onPressed, bool enabled) {
+  Widget _actionBtn(
+    IconData icon,
+    Color color,
+    VoidCallback onPressed,
+    bool enabled,
+  ) {
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -118,7 +139,11 @@ class SyncGlobalController extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
         child: Container(
           padding: const EdgeInsets.all(6),
-          child: Icon(icon, color: enabled ? color : Colors.grey.withValues(alpha: 0.2), size: 22),
+          child: Icon(
+            icon,
+            color: enabled ? color : Colors.grey.withValues(alpha: 0.2),
+            size: 22,
+          ),
         ),
       ),
     );
@@ -133,14 +158,17 @@ class _PulseCircle extends StatefulWidget {
   State<_PulseCircle> createState() => _PulseCircleState();
 }
 
-class _PulseCircleState extends State<_PulseCircle> with SingleTickerProviderStateMixin {
+class _PulseCircleState extends State<_PulseCircle>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: const Duration(seconds: 1))
-      ..repeat(reverse: true);
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 1),
+    )..repeat(reverse: true);
   }
 
   @override
@@ -156,7 +184,10 @@ class _PulseCircleState extends State<_PulseCircle> with SingleTickerProviderSta
       child: Container(
         width: 18,
         height: 18,
-        decoration: BoxDecoration(shape: BoxShape.circle, color: widget.color.withValues(alpha: 0.2)),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: widget.color.withValues(alpha: 0.2),
+        ),
       ),
     );
   }

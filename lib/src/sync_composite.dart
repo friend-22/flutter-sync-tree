@@ -178,7 +178,8 @@ class SyncComposite extends SyncNode {
   /// child is idle, indicating the composite itself is fully ready.
   void _handleChildIdle(SyncNode origin) {
     if (isIdle) {
-      notify(SyncStatus.idle, origin: this, onNotify: () => _log('⚙️ All nodes ready'));
+      notify(SyncStatus.idle,
+          origin: this, onNotify: () => _log('⚙️ All nodes ready'));
     }
   }
 
@@ -252,7 +253,8 @@ class SyncComposite extends SyncNode {
       _completedSnapshots.clear();
       _throttler.reset();
 
-      notify(SyncStatus.stop, origin: this, onNotify: () => _log('🛑 All stopped'));
+      notify(SyncStatus.stop,
+          origin: this, onNotify: () => _log('🛑 All stopped'));
     }
   }
 
@@ -262,7 +264,8 @@ class SyncComposite extends SyncNode {
   /// have paused, ensuring the parent receives a single, clean pause signal.
   void _handleChildPause(SyncNode origin) {
     if (isPaused) {
-      notify(SyncStatus.pause, origin: this, onNotify: () => _log('⏳ All suspended'));
+      notify(SyncStatus.pause,
+          origin: this, onNotify: () => _log('⏳ All suspended'));
     }
   }
 
@@ -295,7 +298,9 @@ class SyncComposite extends SyncNode {
 
         // Use microtask for zero-delay to yield to other pending events
         // without incurring a real timer overhead.
-        syncDelay == Duration.zero ? await Future.microtask(() {}) : await Future.delayed(syncDelay);
+        syncDelay == Duration.zero
+            ? await Future.microtask(() {})
+            : await Future.delayed(syncDelay);
       }
 
       // Evaluate isCompleted exactly once after the delay to get a consistent snapshot,
@@ -411,7 +416,8 @@ class SyncComposite extends SyncNode {
 
   /// Returns the sum of [completedCount] across all children.
   @override
-  int get completedCount => _children.fold(0, (sum, node) => sum + node.completedCount);
+  int get completedCount =>
+      _children.fold(0, (sum, node) => sum + node.completedCount);
 
   /// Returns the aggregate progress as a normalized ratio (0.0 to 1.0).
   ///
@@ -438,8 +444,11 @@ class SyncComposite extends SyncNode {
   String? get message {
     if (!hasMessage) return null;
 
-    final messages =
-        _children.map((node) => node.message).whereType<String>().where((msg) => msg.isNotEmpty).toSet();
+    final messages = _children
+        .map((node) => node.message)
+        .whereType<String>()
+        .where((msg) => msg.isNotEmpty)
+        .toSet();
 
     return messages.isEmpty ? null : messages.join('\n');
   }
@@ -453,7 +462,9 @@ class SyncComposite extends SyncNode {
   SyncSummary get summary {
     return _children.fold(const SyncSummary(), (total, child) {
       final key = child.key;
-      final childSummary = (key != null) ? (_completedSnapshots[key] ?? child.summary) : child.summary;
+      final childSummary = (key != null)
+          ? (_completedSnapshots[key] ?? child.summary)
+          : child.summary;
       return total.merge(childSummary);
     });
   }
@@ -489,7 +500,8 @@ class SyncComposite extends SyncNode {
   /// Returns the [SyncSummary] for the node identified by [targetKey].
   ///
   /// Returns an empty [SyncSummary] if no matching node is found.
-  SyncSummary getSummary(String targetKey) => findNode(targetKey)?.summary ?? const SyncSummary();
+  SyncSummary getSummary(String targetKey) =>
+      findNode(targetKey)?.summary ?? const SyncSummary();
 
   // ---------------------------------------------------------------------------
   // Lifecycle Overrides

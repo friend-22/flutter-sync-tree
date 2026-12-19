@@ -5,7 +5,11 @@ class SummaryBadge extends StatelessWidget {
   final SyncSummary summary;
   final bool isCompact;
 
-  const SummaryBadge({super.key, required this.summary, this.isCompact = false});
+  const SummaryBadge({
+    super.key,
+    required this.summary,
+    this.isCompact = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -14,17 +18,37 @@ class SummaryBadge extends StatelessWidget {
     final dataCount = summary.getCount('data');
 
     final items = [
-      _buildItem(Icons.layers_outlined, '${summary.totalCount}', Colors.blueGrey),
+      _buildItem(
+        Icons.layers_outlined,
+        '${summary.totalCount}',
+        Colors.blueGrey,
+      ),
 
       if (dataCount > 0)
-        _buildItem(Icons.storage_rounded, SyncFormatter.formatSize(dataCount), Colors.indigoAccent),
+        _buildItem(
+          Icons.storage_rounded,
+          SyncFormatter.formatSize(dataCount),
+          Colors.indigoAccent,
+        ),
 
       if (summary.addCount > 0)
-        _buildItem(Icons.add_circle_outline_rounded, '${summary.addCount}', Colors.green),
+        _buildItem(
+          Icons.add_circle_outline_rounded,
+          '${summary.addCount}',
+          Colors.green,
+        ),
       if (summary.updateCount > 0)
-        _buildItem(Icons.published_with_changes_rounded, '${summary.updateCount}', Colors.blue),
+        _buildItem(
+          Icons.published_with_changes_rounded,
+          '${summary.updateCount}',
+          Colors.blue,
+        ),
       if (summary.removeCount > 0)
-        _buildItem(Icons.delete_outline_rounded, '${summary.removeCount}', Colors.redAccent),
+        _buildItem(
+          Icons.delete_outline_rounded,
+          '${summary.removeCount}',
+          Colors.redAccent,
+        ),
     ];
 
     return Container(
@@ -36,7 +60,10 @@ class SummaryBadge extends StatelessWidget {
           : BoxDecoration(
               color: Colors.blueGrey.withAlpha(15),
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Colors.blueGrey.withAlpha(40), width: 0.5),
+              border: Border.all(
+                color: Colors.blueGrey.withAlpha(40),
+                width: 0.5,
+              ),
             ),
       child: Wrap(
         spacing: isCompact ? 6 : 8,
@@ -85,7 +112,11 @@ class ProgressBar extends StatelessWidget {
               const Expanded(
                 child: Text(
                   'Overall Progress',
-                  style: TextStyle(fontSize: 10, color: Colors.grey, fontWeight: FontWeight.w500),
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: Colors.grey,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
               Text(
@@ -120,7 +151,12 @@ class MiniTag extends StatelessWidget {
   final Color color;
   final bool isError;
 
-  const MiniTag({super.key, required this.label, required this.color, this.isError = false});
+  const MiniTag({
+    super.key,
+    required this.label,
+    required this.color,
+    this.isError = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -140,7 +176,11 @@ class MiniTag extends StatelessWidget {
             if (isError)
               const Padding(
                 padding: EdgeInsets.only(right: 3),
-                child: Icon(Icons.warning_amber_rounded, size: 10, color: Colors.red),
+                child: Icon(
+                  Icons.warning_amber_rounded,
+                  size: 10,
+                  color: Colors.red,
+                ),
               ),
 
             Flexible(
@@ -168,7 +208,12 @@ class CircularIndicator extends StatelessWidget {
   final bool isRetrying;
   final Color color;
 
-  const CircularIndicator({super.key, required this.progress, required this.isRetrying, required this.color});
+  const CircularIndicator({
+    super.key,
+    required this.progress,
+    required this.isRetrying,
+    required this.color,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -180,7 +225,9 @@ class CircularIndicator extends StatelessWidget {
           value: isRetrying ? null : progress,
           strokeWidth: 2.0,
           backgroundColor: Colors.blueGrey.withAlpha(20),
-          valueColor: AlwaysStoppedAnimation(isRetrying ? Colors.orange : color),
+          valueColor: AlwaysStoppedAnimation(
+            isRetrying ? Colors.orange : color,
+          ),
         ),
       ),
     );
@@ -192,23 +239,45 @@ class StatusIcon extends StatelessWidget {
   final double size;
   final bool isRetrying;
 
-  const StatusIcon({super.key, required this.node, this.size = 20, this.isRetrying = false});
+  const StatusIcon({
+    super.key,
+    required this.node,
+    this.size = 20,
+    this.isRetrying = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 300),
-      transitionBuilder: (child, anim) => ScaleTransition(scale: anim, child: child),
+      transitionBuilder: (child, anim) =>
+          ScaleTransition(scale: anim, child: child),
       child: _buildIcon(),
     );
   }
 
   Widget _buildIcon() {
-    if (isRetrying) return Icon(Icons.rotate_right_rounded, color: Colors.orange, size: size);
-    if (node.isCompleted) return Icon(Icons.check_circle_rounded, color: Colors.green, size: size);
-    if (node.isError) return Icon(Icons.error_outline_rounded, color: Colors.red, size: size);
-    if (node.isPaused) return Icon(Icons.pause_circle_filled_rounded, color: Colors.orange, size: size);
-    return Icon(Icons.radio_button_unchecked_rounded, color: Colors.grey.shade300, size: size);
+    if (isRetrying) {
+      return Icon(Icons.rotate_right_rounded, color: Colors.orange, size: size);
+    }
+    if (node.isCompleted) {
+      return Icon(Icons.check_circle_rounded, color: Colors.green, size: size);
+    }
+    if (node.isError) {
+      return Icon(Icons.error_outline_rounded, color: Colors.red, size: size);
+    }
+    if (node.isPaused) {
+      return Icon(
+        Icons.pause_circle_filled_rounded,
+        color: Colors.orange,
+        size: size,
+      );
+    }
+    return Icon(
+      Icons.radio_button_unchecked_rounded,
+      color: Colors.grey.shade300,
+      size: size,
+    );
   }
 }
 
@@ -229,7 +298,11 @@ class SyncStatusTag extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: color),
+        style: TextStyle(
+          fontSize: 9,
+          fontWeight: FontWeight.bold,
+          color: color,
+        ),
       ),
     );
   }

@@ -102,7 +102,9 @@ class Throttler<T> {
   ///
   /// Uses a 16ms interval (~1000ms / 60) and a 0.5% threshold,
   /// suitable for smooth progress animations in high-performance UIs.
-  factory Throttler.fps60({required void Function(double value, T? extra) onUpdate}) => Throttler(
+  factory Throttler.fps60(
+          {required void Function(double value, T? extra) onUpdate}) =>
+      Throttler(
         threshold: 0.005,
         interval: const Duration(milliseconds: 16),
         onUpdate: onUpdate,
@@ -112,7 +114,9 @@ class Throttler<T> {
   ///
   /// Uses a 33ms interval (~1000ms / 30) and a 1% threshold,
   /// suitable for standard animations or less performance-critical UIs.
-  factory Throttler.fps30({required void Function(double value, T? extra) onUpdate}) => Throttler(
+  factory Throttler.fps30(
+          {required void Function(double value, T? extra) onUpdate}) =>
+      Throttler(
         threshold: 0.01,
         interval: const Duration(milliseconds: 33),
         onUpdate: onUpdate,

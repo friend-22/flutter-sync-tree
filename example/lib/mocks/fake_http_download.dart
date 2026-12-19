@@ -24,7 +24,12 @@ class FakeHttpDownloadLeaf extends SyncLeaf<FakeDownloadPackage> {
   final Stream<FakeDownloadPackage> stream;
   StreamSubscription<FakeDownloadPackage>? _sub;
 
-  FakeHttpDownloadLeaf({required this.stream, super.key, super.retryConfig, super.throttlerConfig});
+  FakeHttpDownloadLeaf({
+    required this.stream,
+    super.key,
+    super.retryConfig,
+    super.throttlerConfig,
+  });
 
   @override
   int getTotalCount(FakeDownloadPackage data) => data.totalSize;
@@ -45,10 +50,15 @@ class FakeHttpDownloadLeaf extends SyncLeaf<FakeDownloadPackage> {
   }
 
   @override
-  Future<void> performSync(FakeDownloadPackage data, OnSyncOperation onSyncOper) async {
+  Future<void> performSync(
+    FakeDownloadPackage data,
+    OnSyncOperation onSyncOper,
+  ) async {
     // 💡 HTTP Specific Validation: Triggers an error if storage is insufficient for the file size.
     if (data.totalSize > 10000) {
-      throw Exception('🚨 Storage Full: Cannot save ${data.totalSize} bytes to local storage.');
+      throw Exception(
+        '🚨 Storage Full: Cannot save ${data.totalSize} bytes to local storage.',
+      );
     }
 
     int lastBytes = 0;

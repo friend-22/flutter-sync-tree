@@ -63,7 +63,12 @@ class _DataInjectorPanelState extends State<DataInjectorPanel> {
   }
 
   void _setupSimulatorListeners() {
-    final simulators = [widget.userSim, widget.photoSim, widget.httpSim, widget.twoWaySim];
+    final simulators = [
+      widget.userSim,
+      widget.photoSim,
+      widget.httpSim,
+      widget.twoWaySim,
+    ];
 
     for (var sim in simulators) {
       _glowNotifiers[sim] = ValueNotifier<bool>(false);
@@ -85,10 +90,13 @@ class _DataInjectorPanelState extends State<DataInjectorPanel> {
         color: Colors.white,
         child: ExpansionTile(
           trailing: Icon(
-            _isExpanded ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
+            _isExpanded
+                ? Icons.keyboard_arrow_up_rounded
+                : Icons.keyboard_arrow_down_rounded,
             color: Colors.blueGrey,
           ),
-          onExpansionChanged: (expanded) => setState(() => _isExpanded = expanded),
+          onExpansionChanged: (expanded) =>
+              setState(() => _isExpanded = expanded),
 
           dense: true,
           initiallyExpanded: true,
@@ -149,7 +157,11 @@ class _DataInjectorPanelState extends State<DataInjectorPanel> {
               ),
               Text(
                 "SIMULATING REAL-TIME BURSTS",
-                style: TextStyle(color: Colors.blueGrey.shade400, fontSize: 8, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  color: Colors.blueGrey.shade400,
+                  fontSize: 8,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ],
           ),
@@ -170,12 +182,16 @@ class _DataInjectorPanelState extends State<DataInjectorPanel> {
               width: 140,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: sim.isWorking ? color.withValues(alpha: 0.03) : Colors.grey.shade50,
+                color: sim.isWorking
+                    ? color.withValues(alpha: 0.03)
+                    : Colors.grey.shade50,
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
                   color: active
                       ? Colors.amber.shade400
-                      : (sim.isWorking ? color.withValues(alpha: 0.2) : Colors.transparent),
+                      : (sim.isWorking
+                            ? color.withValues(alpha: 0.2)
+                            : Colors.transparent),
                   width: active ? 2.0 : 1.0,
                 ),
               ),
@@ -192,7 +208,9 @@ class _DataInjectorPanelState extends State<DataInjectorPanel> {
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w900,
-                            color: sim.isWorking ? Colors.blueGrey.shade800 : Colors.blueGrey.shade300,
+                            color: sim.isWorking
+                                ? Colors.blueGrey.shade800
+                                : Colors.blueGrey.shade300,
                           ),
                         ),
                       ),
@@ -202,7 +220,10 @@ class _DataInjectorPanelState extends State<DataInjectorPanel> {
                   const SizedBox(height: 14),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [_buildTimerText(sim, color), _buildCustomSwitch(sim, color)],
+                    children: [
+                      _buildTimerText(sim, color),
+                      _buildCustomSwitch(sim, color),
+                    ],
                   ),
                   const SizedBox(height: 8),
                   _buildProgressBar(active, sim, color),
@@ -245,11 +266,16 @@ class _DataInjectorPanelState extends State<DataInjectorPanel> {
         ),
         child: AnimatedAlign(
           duration: const Duration(milliseconds: 200),
-          alignment: sim.isWorking ? Alignment.centerRight : Alignment.centerLeft,
+          alignment: sim.isWorking
+              ? Alignment.centerRight
+              : Alignment.centerLeft,
           child: Container(
             width: 12,
             height: 12,
-            decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.white),
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.white,
+            ),
           ),
         ),
       ),
@@ -266,7 +292,9 @@ class _DataInjectorPanelState extends State<DataInjectorPanel> {
         value: active ? 1.0 : (sim.isWorking ? progress : 0.0),
         minHeight: 3,
         backgroundColor: Colors.blueGrey.shade50,
-        valueColor: AlwaysStoppedAnimation(active ? Colors.amber.shade400 : color),
+        valueColor: AlwaysStoppedAnimation(
+          active ? Colors.amber.shade400 : color,
+        ),
       ),
     );
   }
@@ -277,9 +305,17 @@ class _DataInjectorPanelState extends State<DataInjectorPanel> {
       height: 6,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: active ? Colors.yellow : (isWorking ? color : Colors.grey.shade300),
+        color: active
+            ? Colors.yellow
+            : (isWorking ? color : Colors.grey.shade300),
         boxShadow: active
-            ? [BoxShadow(color: Colors.yellow.withValues(alpha: 0.8), blurRadius: 2, spreadRadius: 1)]
+            ? [
+                BoxShadow(
+                  color: Colors.yellow.withValues(alpha: 0.8),
+                  blurRadius: 2,
+                  spreadRadius: 1,
+                ),
+              ]
             : [],
       ),
     );
@@ -292,13 +328,17 @@ class _DataInjectorPanelState extends State<DataInjectorPanel> {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.all(2),
         decoration: BoxDecoration(
-          color: sim.shouldError ? Colors.red.withValues(alpha: 0.1) : Colors.transparent,
+          color: sim.shouldError
+              ? Colors.red.withValues(alpha: 0.1)
+              : Colors.transparent,
           shape: BoxShape.circle,
         ),
         child: Icon(
           Icons.flash_on,
           size: 14,
-          color: sim.shouldError ? Colors.red : Colors.grey.withValues(alpha: 0.5),
+          color: sim.shouldError
+              ? Colors.red
+              : Colors.grey.withValues(alpha: 0.5),
         ),
       ),
     );

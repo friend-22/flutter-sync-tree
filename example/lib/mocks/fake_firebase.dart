@@ -21,7 +21,12 @@ class FakeFirebaseLeaf extends SyncLeaf<FakeQuerySnapshot> {
   // Internal flag to track if this leaf has successfully synchronized at least once.
   bool _receivedData = false;
 
-  FakeFirebaseLeaf({required this.stream, required super.key, super.retryConfig, super.throttlerConfig});
+  FakeFirebaseLeaf({
+    required this.stream,
+    required super.key,
+    super.retryConfig,
+    super.throttlerConfig,
+  });
 
   bool get isReceivedData => _receivedData;
 
@@ -44,10 +49,15 @@ class FakeFirebaseLeaf extends SyncLeaf<FakeQuerySnapshot> {
   }
 
   @override
-  Future<void> performSync(FakeQuerySnapshot data, OnSyncOperation onSyncOper) async {
+  Future<void> performSync(
+    FakeQuerySnapshot data,
+    OnSyncOperation onSyncOper,
+  ) async {
     // 💡 Validation Logic: Too Large data is treated as a sync failure.
     if (data.docChanges.length > 50) {
-      throw Exception('🚨 Payload Too Large: ${data.docChanges.length} changes detected (Max: 50)');
+      throw Exception(
+        '🚨 Payload Too Large: ${data.docChanges.length} changes detected (Max: 50)',
+      );
     }
 
     _receivedData = false;
@@ -67,7 +77,9 @@ class FakeFirebaseLeaf extends SyncLeaf<FakeQuerySnapshot> {
           break;
       }
       // Artificial delay to simulate network/DB latency.
-      await Future.delayed(Duration(milliseconds: 30 + SyncSimulator.random.nextInt(90)));
+      await Future.delayed(
+        Duration(milliseconds: 30 + SyncSimulator.random.nextInt(90)),
+      );
     }
     _receivedData = true; // Mark as successfully synced.
   }
@@ -92,7 +104,10 @@ class LateFakeFirebaseLeaf extends FakeFirebaseLeaf {
   bool get isWaiting => !primary.isReceivedData;
 
   @override
-  Future<void> performSync(FakeQuerySnapshot data, OnSyncOperation onSyncOper) async {
+  Future<void> performSync(
+    FakeQuerySnapshot data,
+    OnSyncOperation onSyncOper,
+  ) async {
     //💡 Check Dependency: If the primary leaf isn't ready, fail intentionally.
     // The SyncTree's Retry mechanism will catch this and try again based on RetryConfig.
     if (!primary.isReceivedData) {
@@ -126,7 +141,9 @@ class FakeQuerySnapshotSimulator extends SyncSimulator<FakeQuerySnapshot> {
 
   @override
   FakeQuerySnapshot generateNext({bool isError = false}) {
-    final randCount = isError ? 51 : minCount + SyncSimulator.random.nextInt(maxCount - minCount + 1);
+    final randCount = isError
+        ? 51
+        : minCount + SyncSimulator.random.nextInt(maxCount - minCount + 1);
     final changes = List.generate(randCount, (index) {
       return FakeDocumentChangeType.values[SyncSimulator.random.nextInt(
         FakeDocumentChangeType.values.length,

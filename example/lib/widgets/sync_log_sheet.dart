@@ -101,7 +101,11 @@ class _SyncLogSheetState extends State<SyncLogSheet> {
       padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
       child: Row(
         children: [
-          const Icon(Icons.terminal_rounded, size: 20, color: Colors.greenAccent),
+          const Icon(
+            Icons.terminal_rounded,
+            size: 20,
+            color: Colors.greenAccent,
+          ),
           const SizedBox(width: 10),
           Text(
             "${widget.node.key} REAL-TIME EVENTS",
@@ -116,7 +120,11 @@ class _SyncLogSheetState extends State<SyncLogSheet> {
 
           IconButton(
             onPressed: () => setState(() => _eventHistory.clear()),
-            icon: const Icon(Icons.delete_sweep_rounded, color: Colors.white38, size: 20),
+            icon: const Icon(
+              Icons.delete_sweep_rounded,
+              color: Colors.white38,
+              size: 20,
+            ),
             tooltip: 'Clear Logs',
             visualDensity: VisualDensity.compact,
           ),
@@ -130,7 +138,11 @@ class _SyncLogSheetState extends State<SyncLogSheet> {
             ),
             child: Text(
               widget.node.status.name.toUpperCase(),
-              style: TextStyle(color: widget.node.statusColor, fontSize: 10, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                color: widget.node.statusColor,
+                fontSize: 10,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ],
@@ -180,14 +192,19 @@ class _SyncLogSheetState extends State<SyncLogSheet> {
                   const SizedBox(width: 10),
                   _buildStatusBadge(log),
 
-                  if (log.retryCount != null && log.retryCount! > 0) _buildRetryBadge(log.retryCount!),
+                  if (log.retryCount != null && log.retryCount! > 0)
+                    _buildRetryBadge(log.retryCount!),
 
                   if (log.isWaiting)
                     const Padding(
                       padding: EdgeInsets.only(left: 8),
                       child: Text(
                         "⌛ WAITING...",
-                        style: TextStyle(color: Colors.cyanAccent, fontSize: 9, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          color: Colors.cyanAccent,
+                          fontSize: 9,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
 
@@ -231,7 +248,10 @@ class _SyncLogSheetState extends State<SyncLogSheet> {
     margin: const EdgeInsets.symmetric(vertical: 12),
     width: 40,
     height: 4,
-    decoration: BoxDecoration(color: Colors.white10, borderRadius: BorderRadius.circular(2)),
+    decoration: BoxDecoration(
+      color: Colors.white10,
+      borderRadius: BorderRadius.circular(2),
+    ),
   );
 
   Widget _buildStatusBadge(LogEntry log) {
@@ -243,7 +263,11 @@ class _SyncLogSheetState extends State<SyncLogSheet> {
       ),
       child: Text(
         log.status.name.toUpperCase(),
-        style: TextStyle(color: log.color, fontSize: 8, fontWeight: FontWeight.bold),
+        style: TextStyle(
+          color: log.color,
+          fontSize: 8,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }
@@ -259,7 +283,11 @@ class _SyncLogSheetState extends State<SyncLogSheet> {
       ),
       child: Text(
         "RETRY $count",
-        style: const TextStyle(color: Colors.orangeAccent, fontSize: 9, fontWeight: FontWeight.bold),
+        style: const TextStyle(
+          color: Colors.orangeAccent,
+          fontSize: 9,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }
